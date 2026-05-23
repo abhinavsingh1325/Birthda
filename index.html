@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff4b6e,#ff758c,#ff7eb3);
+}
+
+/* MAIN HEART */
+
+.container{
+  width:200px;
+  height:200px;
+  position:relative;
+  transform:rotate(-45deg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:float 3s ease-in-out infinite;
+}
+
+.container::before,
+.container::after{
+  content:"";
+  width:200px;
+  height:200px;
+  background:#ff4f81;
+  border-radius:50%;
+  position:absolute;
+}
+
+.container::before{
+  top:-100px;
+  left:0;
+}
+
+.container::after{
+  left:100px;
+  top:0;
+}
+
+.content{
+  position:absolute;
+  transform:rotate(45deg);
+  text-align:center;
+  z-index:10;
+  width:240px;
+}
+
+/* HAPPY BIRTHDAY TEXT */
+
+h1{
+  color:white;
+  font-size:22px;
+  margin-bottom:10px;
+  animation:cuteText 2s infinite;
+}
+
+/* CUTE ANIMATION */
+
+@keyframes cuteText{
+
+  0%{
+    transform:scale(1) rotate(0deg);
+    text-shadow:0 0 5px white;
+  }
+
+  25%{
+    transform:scale(1.1) rotate(-3deg);
+    text-shadow:0 0 15px #ffccff;
+  }
+
+  50%{
+    transform:scale(1.2) rotate(3deg);
+    text-shadow:0 0 25px #ffffff;
+  }
+
+  75%{
+    transform:scale(1.1) rotate(-3deg);
+    text-shadow:0 0 15px #ffe6f2;
+  }
+
+  100%{
+    transform:scale(1) rotate(0deg);
+    text-shadow:0 0 5px white;
+  }
+}
+
+p{
+  color:white;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* HEART */
+
+.bigHeart{
+  font-size:30px;
+  animation:beat 1s infinite;
+  margin-bottom:8px;
+}
+
+/* BUTTON */
+
+button{
+  margin-top:10px;
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4081;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* ANIMATION */
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+@keyframes float{
+  0%{transform:rotate(-45deg) translateY(0);}
+  50%{transform:rotate(-45deg) translateY(-10px);}
+  100%{transform:rotate(-45deg) translateY(0);}
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-10vh);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+.falling{
+  position:absolute;
+  font-size:24px;
+  animation:fall linear infinite;
+}
+
+/* GLOW */
+
+.glow{
+  animation:glowEffect 1s infinite alternate;
+}
+
+@keyframes glowEffect{
+  from{
+    text-shadow:0 0 5px white;
+  }
+
+  to{
+    text-shadow:0 0 20px yellow;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="content">
+
+<div class="bigHeart">❤️</div>
+
+<h1 id="title">
+❤️ Happy Birthday Mera bachha 🤩🤩🥳🥳🥳🥳🥳❤️
+</h1>
+
+<p id="message">
+❤️❤️❤️ Dear My Love ❤️❤️❤️ <br><br>
+Aap meri life ka sabse beautiful part ho Isi tarike aap mere sath raho aapke bina main adhura hu bachha 😘 😘 😘❤️
+</p>
+
+<button onclick="showMessage()">
+❤️ First Click Here ❤️
+</button>
+
+<br>
+
+<button onclick="showSurprise()">
+🎁 Second Surprise
+</button>
+
+<!-- SURPRISE BOX -->
+
+<div id="surpriseBox"
+style="display:none; margin-top:15px;">
+
+<h2 style="
+color:white;
+font-size:18px;
+margin-top:10px;
+">
+💖 Do You Love Me? 💖
+</h2>
+
+<div style="margin-top:15px;">
+
+<button onclick="yesClick()">
+YES 😘
+</button>
+
+<button id="noBtn"
+onclick="moveNo()"
+style="
+background:black;
+color:white;
+position:absolute;
+">
+NO 😁
+</button>
+
+</div>
+
+<p id="funnyText"
+style="
+margin-top:60px;
+color:white;
+font-size:13px;
+">
+</p>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* FALLING EMOJIS */
+
+function createEmoji(){
+
+  const emoji =
+  document.createElement("div");
+
+  const emojis = [
+  '❤️','😍','🥰','😘',
+  '🤩','🎉','🎊',
+  '♥️','❣️','💞',
+  '💕','🥳','🎂'
+  ];
+
+  emoji.innerHTML =
+  emojis[Math.floor(Math.random()*emojis.length)];
+
+  emoji.classList.add("falling");
+
+  emoji.style.left =
+  Math.random()*100 + "vw";
+
+  emoji.style.animationDuration =
+  (Math.random()*3 + 2) + "s";
+
+  document.body.appendChild(emoji);
+
+  setTimeout(()=>{
+    emoji.remove();
+  },5000);
+}
+
+setInterval(createEmoji,250);
+
+/* FIRST BUTTON EFFECT */
+
+function showMessage(){
+
+  document.body.style.transition =
+  "1s";
+
+  document.body.style.background =
+  "linear-gradient(135deg,#000000,#3a0ca3,#7209b7)";
+
+  /* EMOJI BLAST */
+
+  for(let i=0;i<50;i++){
+
+    let blast =
+    document.createElement("div");
+
+    const emojis = [
+    '❤️','😍','🥰','😘',
+    '🤩','🎉','🎊',
+    '💞','💕','🥳','😛'
+    ];
+
+    blast.innerHTML =
+    emojis[Math.floor(Math.random()*emojis.length)];
+
+    blast.style.position =
+    "absolute";
+
+    blast.style.left = "50%";
+    blast.style.top = "50%";
+
+    blast.style.fontSize = "30px";
+
+    blast.style.transition = "2s";
+
+    document.body.appendChild(blast);
+
+    setTimeout(()=>{
+
+      blast.style.transform =
+      `translate(${(Math.random()-0.5)*900}px,
+                 ${(Math.random()-0.5)*900}px)
+       rotate(720deg) scale(2)`;
+
+      blast.style.opacity = "0";
+
+    },100);
+
+    setTimeout(()=>{
+      blast.remove();
+    },2000);
+  }
+
+  /* TEXT CHANGE */
+
+  const title =
+  document.getElementById("title");
+
+  const message =
+  document.getElementById("message");
+
+  title.innerHTML =
+  "💖 I LOVE YOU SO MUCH MERA BACHHA 😘😘😘 💖";
+
+  message.innerHTML =
+  "💞 Beta aap meri jindagi ho Aap hamesha khush raho aur har success ko achieve karo 🥰🥰🥰💕💕 <br><br> Aap meri patni ho bachha 🤗 🤗 🤗 🤗 😘❤️ aur aapki jindagi hamesha khushiyo se bhari rahe 🎂✨";
+
+  message.classList.add("glow");
+}
+
+/* SECOND SURPRISE */
+
+function showSurprise(){
+
+  document.getElementById("surpriseBox")
+  .style.display = "block";
+}
+
+let texts = [
+
+"😏 Soch lo firse...",
+"🙈 Arey YES kar do na...",
+"🥺 Itna bhi kya sochna...",
+"😂 NO allowed nahi hai...",
+"💖 Tumhe YES hi bolna padega...",
+"😘 Mujhe pata hai tum mujhse pyaar karti ho..."
+
+];
+
+let count = 0;
+
+function moveNo(){
+
+  const noBtn =
+  document.getElementById("noBtn");
+
+  noBtn.style.left =
+  Math.random()*80 + "vw";
+
+  noBtn.style.top =
+  Math.random()*80 + "vh";
+
+  document.getElementById("funnyText")
+  .innerHTML =
+  texts[count % texts.length];
+
+  count++;
+}
+
+function yesClick(){
+
+  document.getElementById("funnyText")
+  .innerHTML =
+  "🥳 YAYYY!!! I LOVE YOU TOO BACHHA BAHUT BAHUT BAHUT BAHUT BAHUT BAHUT BAHUT SARA😘😘😘😘😘😘😘😘😘 😘❤️";
+}
+
+</script>
+
+</body>
+</html>
